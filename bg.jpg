@@ -1,0 +1,16 @@
+import base64
+def get_base64(file):
+    with open(file, "rb") as f:
+        return base64.b64encode(f.read()).decode()
+
+img = get_base64("bg.jpg")
+st.markdown(f"""
+<style>
+.stApp {{
+    background-image: url("data:image/jpg;base64,{img}");
+    background-size: cover;
+    background-position: center;
+}}
+</style>
+""", unsafe_allow_html=True)
+
